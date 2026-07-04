@@ -1,0 +1,21 @@
+services:
+  immich2gphotos:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    # Or use a prebuilt image once published:
+    # image: ghcr.io/kgaut/immich2gphotos:latest
+    container_name: immich2gphotos
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # Generate: python -c "import secrets; print(secrets.token_urlsafe(48))"
+      APP_SECRET: "change-me-to-a-long-random-string"
+      GOOGLE_CLIENT_ID: "your-client-id.apps.googleusercontent.com"
+      GOOGLE_CLIENT_SECRET: "your-client-secret"
+      # Must match the redirect URI registered in Google Cloud (+ /api/google/callback).
+      PUBLIC_BASE_URL: "http://localhost:8000"
+      DATA_DIR: "/data"
+    volumes:
+      - ./data:/data
